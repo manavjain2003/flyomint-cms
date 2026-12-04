@@ -31,7 +31,8 @@ export const routeImporter = {
 
     return {
       type: toType(row.type), fromCity: from.id, toCity: to.id,
-      manualFare: row.manualFare ? Number(row.manualFare) : undefined,
+      // A fare in the file switches the route to manual fare mode; otherwise the live fare is used.
+      ...(row.manualFare ? { fareMode: 'manual', manualFare: Number(row.manualFare) } : {}),
       duration: row.duration, distance: row.distance, isFeatured: isYes(row.featured),
       status: 'published',
     };

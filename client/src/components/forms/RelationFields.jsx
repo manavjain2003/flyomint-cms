@@ -3,22 +3,43 @@ import { useRelationOptions } from '../../hooks/useRelationOptions.js';
 
 const labelOf = (field, doc) => (field.optionLabel ? field.optionLabel(doc) : doc.name ?? doc.title);
 
-/** Pick one document of another collection (e.g. a city). Stores its id. */
+/** Pick one document of another collection (e.g. a city). Stores its id. Type to search. */
 export function RelationSelect({ field, value, onChange, disabled }) {
-  const options = useRelationOptions(field.collection);
+  const [search, setSearch] = useState('');
+  const { options, loading, error } = useRelationOptions(field.collection, search.trim());
+  const [selected, setSelected] = useState(null);
+
+  // Keep the chosen record in the list even when the search hides it.
+  const known = options.find((doc) => doc.id === value) ?? (selected?.id === value ? selected : null);
+  const list = known && !options.some((doc) => doc.id === known.id) ? [known, ...options] : options;
+  const empty = !loading && !error && list.length === 0;
+  const noun = field.itemName || 'record';
 
   return (
-    <select id={field.name} className="form-input" disabled={disabled} value={value || ''}
-      onChange={(event) => onChange(event.target.value || null)}>
-      <option value="">Select…</option>
-      {options.map((doc) => <option key={doc.id} value={doc.id}>{labelOf(field, doc)}</option>)}
-    </select>
+    <div className="space-y-2">
+      <input type="search" className="form-input" placeholder="Type to search…" value={search} disabled={disabled}
+        aria-label={`Search ${field.label ?? field.name}`} onChange={(event) => setSearch(event.target.value)} />
+      <select id={field.name} className="form-input" disabled={disabled} value={value || ''}
+        onChange={(event) => {
+          setSelected(options.find((doc) => doc.id === event.target.value) ?? null);
+          onChange(event.target.value || null);
+        }}>
+        <option value="">{loading ? 'Loading…' : 'Select…'}</option>
+        {list.map((doc) => <option key={doc.id} value={doc.id}>{labelOf(field, doc)}</option>)}
+      </select>
+      {error && <p role="alert" className="text-xs text-rose-600">Could not load the list: {error} Reload the page or sign in again.</p>}
+      {empty && (
+        <p className="text-xs text-amber-700">
+          {search ? `No ${noun} matches “${search}”.` : `No ${field.collection} found yet. Add some in the ${field.collection} section first, or bulk upload them.`}
+        </p>
+      )}
+    </div>
   );
 }
 
 /** Pick several documents of another collection. Stores an array of ids. */
 export function RelationMultiSelect({ field, value = [], onChange, disabled }) {
-  const options = useRelationOptions(field.collection);
+  const { options, error } = useRelationOptions(field.collection);
   const [filter, setFilter] = useState('');
   const visible = options.filter((doc) => labelOf(field, doc).toLowerCase().includes(filter.toLowerCase()));
 
@@ -34,7 +55,8 @@ export function RelationMultiSelect({ field, value = [], onChange, disabled }) {
             {labelOf(field, doc)}
           </label>
         ))}
-        {visible.length === 0 && <p className="text-xs text-slate-500">Nothing found.</p>}
+        {error && <p role="alert" className="text-xs text-rose-600">Could not load the list: {error}</p>}
+        {!error && visible.length === 0 && <p className="text-xs text-slate-500">Nothing found.</p>}
       </div>
       <p className="mt-2 text-xs text-slate-500">{value.length} selected</p>
     </div>
