@@ -18,8 +18,6 @@ export const header = singleton('header', 'Header / top bar', '/header', {
     { name: 'phone', label: 'Customer care phone number', type: 'text' },
     { name: 'email', label: 'Customer care email', type: 'email' },
     { name: 'showAuthButtons', label: 'Show Login / Sign up button', type: 'checkbox' },
-    { name: 'showLanguageSelector', label: 'Show language selector', type: 'checkbox' },
-    { name: 'showCurrencySelector', label: 'Show currency selector', type: 'checkbox' },
     { name: 'stickyHeader', label: 'Sticky (fixed) header', type: 'checkbox' },
     { name: 'showTopOfferStrip', label: 'Show top offer strip', type: 'checkbox' },
     { name: 'topOfferText', label: 'Top offer strip text', type: 'text' },

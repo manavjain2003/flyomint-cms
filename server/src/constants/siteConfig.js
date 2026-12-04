@@ -10,8 +10,8 @@ export const SITE_CONFIG = Object.freeze({
   header: {
     public: true,
     defaults: {
-      logo: noImage, phone: '', email: '', showAuthButtons: true, showLanguageSelector: false,
-      showCurrencySelector: false, stickyHeader: true, showTopOfferStrip: false, topOfferText: '', topOfferLink: '',
+      logo: noImage, phone: '', email: '', showAuthButtons: true,
+      stickyHeader: true, showTopOfferStrip: false, topOfferText: '', topOfferLink: '',
     },
   },
   home: {
