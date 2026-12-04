@@ -9,5 +9,4 @@ export const Enquiry = defineModel('Enquiry', {
   message: { type: String, required: true, trim: true, maxlength: 3000 },
   city: { type: String, trim: true },
   status: { type: String, enum: ENQUIRY_STATUS, default: 'new' },
-  notes: { type: String, trim: true },
 });

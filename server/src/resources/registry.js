@@ -183,7 +183,7 @@ export const RESOURCES = [
     exportColumns: [{ header: 'Email', key: 'email' }, { header: 'Status', key: 'status' }, { header: 'Subscribed on', key: 'createdAt' }],
   },
   {
-    name: 'enquiries', Model: Enquiry, titleField: 'name', noCreate: true, editableFields: ['status', 'notes'],
+    name: 'enquiries', Model: Enquiry, titleField: 'name', noCreate: true, editableFields: ['status'],
     searchFields: ['name', 'email', 'phone', 'subject'], filterFields: ['status'],
     exportColumns: [
       { header: 'Name', key: 'name' }, { header: 'Email', key: 'email' }, { header: 'Phone', key: 'phone' },

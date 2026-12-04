@@ -89,7 +89,6 @@ export const trustItems = {
     { name: 'title', label: 'Title', type: 'text', required: true },
     { name: 'image', label: 'Logo or icon', type: 'image', folder: 'general' },
     { name: 'value', label: 'Counter value (for counters), e.g. 10,000+', type: 'text' },
-    { name: 'link', label: 'Link (optional)', type: 'text' },
     { name: 'order', label: 'Display order', type: 'number' },
     ACTIVE_FIELD,
   ],

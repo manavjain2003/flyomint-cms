@@ -10,7 +10,6 @@ export const TrustItem = defineModel(
     title: { type: String, required: true, trim: true },
     image: imageField,
     value: { type: String, trim: true },
-    link: { type: String, trim: true },
     order: { type: Number, default: 0 },
   },
   { plugins: [activePlugin, auditPlugin] },

@@ -20,7 +20,6 @@ export const enquiries = {
     { name: 'subject', label: 'Subject', type: 'text', readOnly: true },
     { name: 'message', label: 'Message', type: 'textarea', rows: 6, readOnly: true },
     { name: 'status', label: 'Status', type: 'select', options: ENQUIRY_STATUSES },
-    { name: 'notes', label: 'Internal notes', type: 'textarea' },
   ],
 };
 
