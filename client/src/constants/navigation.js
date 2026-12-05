@@ -32,7 +32,7 @@ export const NAV_GROUPS = [
       item('/contact-page', 'Contact us page'),
     ],
   },
-  { title: 'Navigation', icon: 'menu', items: [item('/menus', 'Menu management'), item('/footer', 'Footer')] },
+  { title: 'Navigation', icon: 'menu', items: [item('/menus', 'Menus and footer')] },
   { title: 'SEO', icon: 'search', items: [item('/seo/settings', 'SEO settings', true), item('/seo/redirects', '301 redirections'), item('/seo/duplicates', 'Duplicate content')] },
   {
     title: 'Communication', icon: 'mail',

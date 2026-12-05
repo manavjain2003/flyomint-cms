@@ -42,6 +42,19 @@ export const getPage = asyncHandler(async (req, res) => {
   res.json({ ...toPublicJson('pages', page.toJSON()), kind: PAGES[page.key].kind });
 });
 
+/** The pages that are live right now (key, title, path), for footer and sidebar links. */
+export const listPages = asyncHandler(async (_req, res) => {
+  const pages = await Page.find(publishedNow()).select('key title heading urlPath');
+  res.json({
+    items: pages.map((page) => ({
+      key: page.key,
+      title: page.title || page.heading || PAGES[page.key].title,
+      path: page.urlPath || PAGES[page.key].path,
+      kind: PAGES[page.key].kind,
+    })),
+  });
+});
+
 /** Renders a draft for the admin's "Preview" button, using the token from the admin panel. */
 export const getPreview = asyncHandler(async (req, res) => {
   let payload;

@@ -8,8 +8,9 @@ import { slugify } from '../utils/slugify.js';
  * State and persistence for one editor screen. Works for the three resource kinds:
  * "collection" (item id from the route), "singleton" (settings group) and "page" (fixed page).
  */
-export function useResourceEditor(resource) {
-  const { id } = useParams();
+export function useResourceEditor(resource, idOverride) {
+  const params = useParams();
+  const id = idOverride ?? params.id;
   const navigate = useNavigate();
   const { kind, api } = resource;
 
