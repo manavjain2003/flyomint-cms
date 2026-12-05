@@ -6,7 +6,7 @@ export const offers = {
   key: 'offers', kind: 'collection', api: 'offers', path: '/offers',
   title: 'Flight offers', itemName: 'offer', slugSource: 'title',
   description: 'Offers are hidden on the website automatically after the "valid till" date.',
-  defaultValues: { isActive: true, offerType: 'flight' }, publish: true, seo: true, duplicable: true,
+  defaultValues: { isActive: true, offerType: 'flight', status: 'published' }, publish: true, seo: true, duplicable: true,
   filters: [{ name: 'offerType', label: 'Type', options: OFFER_TYPES }, ACTIVE_FILTER, STATUS_FILTER],
   columns: [{ key: 'image', label: 'Image', type: 'image' }, { key: 'title', label: 'Title' }, { key: 'offerType', label: 'Type', type: 'badge' }, { key: 'couponCode', label: 'Coupon' }, { key: 'validTill', label: 'Valid till', type: 'date' }, ACTIVE_COLUMN, STATUS_COLUMN],
   fields: [

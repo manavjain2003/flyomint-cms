@@ -8,7 +8,7 @@ function createRouteResource(type) {
     key: `${type}-routes`, kind: 'collection', api: 'routes', path: `/routes/${type}`,
     title: `${label} flight routes`, itemName: 'route',
     description: 'Choose the From and To city and the route page is created automatically with default content. Edit anything afterwards.',
-    baseFilter: { type }, defaultValues: { type, isActive: true, fareMode: 'auto' },
+    baseFilter: { type }, defaultValues: { type, isActive: true, fareMode: 'auto', status: 'published' },
     publish: true, seo: true, duplicable: true, importable: true,
     filters: [{ name: 'isFeatured', label: 'Featured', options: YES_NO }, ACTIVE_FILTER, STATUS_FILTER],
     columns: [
@@ -56,7 +56,7 @@ export const destinations = {
   key: 'destinations', kind: 'collection', api: 'destinations', path: '/destinations',
   title: 'Destination pages', itemName: 'destination', slugSource: 'name',
   description: 'A page for a country or city, for example "Flights to Dubai" or "Flights to Goa".',
-  defaultValues: { isActive: true, kind: 'city' }, publish: true, seo: true, duplicable: true,
+  defaultValues: { isActive: true, kind: 'city', status: 'published' }, publish: true, seo: true, duplicable: true,
   filters: [{ name: 'kind', label: 'Type', options: ['city', 'country'] }, ACTIVE_FILTER, STATUS_FILTER],
   columns: [{ key: 'name', label: 'Destination' }, { key: 'kind', label: 'Type', type: 'badge' }, { key: 'isPopular', label: 'Popular', type: 'boolean' }, ACTIVE_COLUMN, STATUS_COLUMN],
   fields: [
@@ -86,7 +86,7 @@ export const airlines = {
   title: 'Airlines', itemName: 'airline', slugSource: 'name', defaultValues: { isActive: true, type: 'domestic' },
   seo: true, duplicable: true,
   filters: [{ name: 'type', label: 'Type', options: LOCATION_TYPES }, ACTIVE_FILTER],
-  columns: [{ key: 'logo', label: 'Logo', type: 'image' }, { key: 'name', label: 'Airline' }, { key: 'code', label: 'Code' }, { key: 'type', label: 'Type', type: 'badge' }, ACTIVE_COLUMN],
+  columns: [{ key: 'logo', label: 'Logo', type: 'image' }, { key: 'name', label: 'Airline' }, { key: 'code', label: 'Code' }, { key: 'type', label: 'Type', type: 'badge' }, { key: 'isPopular', label: 'Popular', type: 'boolean' }, ACTIVE_COLUMN],
   fields: [
     { name: 'name', label: 'Airline name', type: 'text', required: true },
     { name: 'code', label: 'Airline code', type: 'text', required: true },
@@ -136,7 +136,7 @@ export const deals = {
   title: 'Flight deals', itemName: 'deal', defaultValues: { isActive: true, fareMode: 'auto', showOn: ['home'], section: 'today' }, duplicable: true,
   description: "Today's, last minute, weekend, cheapest-from-a-city and airline-wise deals.",
   filters: [{ name: 'section', label: 'Section', options: ['today', 'last-minute', 'weekend', 'city-cheapest', 'airline-wise'] }, ACTIVE_FILTER],
-  columns: [{ key: 'title', label: 'Deal' }, { key: 'section', label: 'Section', type: 'badge' }, { key: 'route.name', label: 'Route' }, { key: 'startDate', label: 'Starts', type: 'date' }, { key: 'endDate', label: 'Ends', type: 'date' }, ACTIVE_COLUMN],
+  columns: [{ key: 'title', label: 'Deal' }, { key: 'section', label: 'Section', type: 'badge' }, { key: 'route.name', label: 'Route' }, { key: 'startDate', label: 'Starts', type: 'date' }, { key: 'endDate', label: 'Ends', type: 'date' }, { key: 'showOn', label: 'Shown on', render: (item) => (item.showOn ?? []).join(', ') || '—' }, ACTIVE_COLUMN],
   fields: [
     { name: 'section', label: 'Deal section', type: 'select', options: [{ value: 'today', label: "Today's deals" }, { value: 'last-minute', label: 'Last minute deals' }, { value: 'weekend', label: 'Weekend deals' }, { value: 'city-cheapest', label: 'Cheapest flights from a city' }, { value: 'airline-wise', label: 'Airline wise deals' }] },
     { name: 'title', label: 'Deal title', type: 'text', required: true },

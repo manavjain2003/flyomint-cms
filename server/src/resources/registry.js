@@ -24,7 +24,7 @@ import { Testimonial } from '../models/Testimonial.js';
 import { TrustItem } from '../models/TrustItem.js';
 import { resolveRouteFare } from '../services/fareService.js';
 import { destroyImage } from '../services/cloudinaryService.js';
-import { ROUTE_POPULATE, applyRouteDefaults, getRelatedRoutes, toDealCard, toRouteCards } from '../services/routeService.js';
+import { DEAL_POPULATE, ROUTE_POPULATE, applyRouteDefaults, getRelatedRoutes, toDealCard, toRouteCards } from '../services/routeService.js';
 import { hashPassword } from '../services/userService.js';
 import { ApiError } from '../utils/ApiError.js';
 import { activeOnly, all, liveWindowed, livePublishable, withinWindow } from '../utils/publicFilters.js';
@@ -73,7 +73,7 @@ export const RESOURCES = [
           getRelatedRoutes(doc),
           globalFaqs('route'),
           Deal.find(all(liveWindowed('startDate', 'endDate'), { showOn: 'route', route: doc.id }))
-            .sort({ order: 1 }).populate({ path: 'route', populate: ROUTE_POPULATE }),
+            .sort({ order: 1 }).populate(DEAL_POPULATE),
         ]);
         return {
           cheapestFare, ...related, deals: await Promise.all(deals.map(toDealCard)),
@@ -148,7 +148,7 @@ export const RESOURCES = [
     searchFields: ['title'], filterFields: ['section', 'isActive'], populate: [{ path: 'route', select: 'name' }],
     public: {
       mode: 'windowed', window: ['startDate', 'endDate'], bySlug: false, sort: 'order', queryFilters: ['section', 'showOn'],
-      populate: [{ path: 'route', populate: ROUTE_POPULATE }],
+      populate: DEAL_POPULATE,
       listMapper: (docs) => Promise.all(docs.map(toDealCard)),
     },
   },

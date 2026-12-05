@@ -30,6 +30,13 @@ export async function applyRouteDefaults(data, { isNew }) {
     'Compare airlines, check timings and book in minutes.</p>';
 }
 
+/** Everything a deal card needs: its route (with cities), the "from" city and the airline. */
+export const DEAL_POPULATE = [
+  { path: 'route', populate: ROUTE_POPULATE },
+  { path: 'fromCity', select: 'name code type' },
+  { path: 'airline', select: 'name slug code logo' },
+];
+
 /** Card picture: the route's banner image, otherwise the destination city's image. */
 const routeImage = (route) => [route.bannerImage, route.toCity?.image].find((image) => image?.url) ?? null;
 
@@ -52,19 +59,22 @@ export const toRouteCards = (routes = []) =>
   Promise.all((routes ?? []).filter(Boolean).map(async (route) => toRouteCard(route, await resolveRouteFare(route))))
     .then((cards) => cards.filter(Boolean));
 
-export function toDealCard(deal) {
-  return deal.route
-    ? resolveRouteFare(deal.route).then((routeFare) => ({
-        id: deal.id,
-        section: deal.section,
-        title: deal.title,
-        link: deal.link || PUBLIC_PATHS.routes(deal.route),
-        fare: deal.fareMode === 'auto' ? routeFare : deal.manualFare ?? routeFare,
-        route: toRouteCard(deal.route, routeFare),
-      }))
-    : Promise.resolve({
-        id: deal.id, section: deal.section, title: deal.title, link: deal.link, fare: deal.manualFare ?? null, route: null,
-      });
+export async function toDealCard(deal) {
+  const route = deal.route ?? null;
+  const routeFare = route ? await resolveRouteFare(route) : null;
+  const airline = deal.airline ? { name: deal.airline.name, slug: deal.airline.slug, code: deal.airline.code } : null;
+  const fromCity = deal.fromCity ? { name: deal.fromCity.name, code: deal.fromCity.code } : null;
+  return {
+    id: deal.id,
+    section: deal.section,
+    title: deal.title,
+    // Own link first, then the route page, then the airline page (airline wise deals).
+    link: deal.link || (route ? PUBLIC_PATHS.routes(route) : deal.airline?.slug ? PUBLIC_PATHS.airlines(deal.airline) : ''),
+    fare: deal.fareMode === 'auto' ? routeFare ?? deal.manualFare ?? null : deal.manualFare ?? routeFare,
+    route: route ? toRouteCard(route, routeFare) : null,
+    fromCity,
+    airline,
+  };
 }
 
 /** Reverse route, routes to the same destination, and featured routes from the same city. */
