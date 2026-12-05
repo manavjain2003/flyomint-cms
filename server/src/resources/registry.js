@@ -89,9 +89,9 @@ export const RESOURCES = [
       mode: 'publishable', sort: 'name', queryFilters: ['kind', 'isPopular'], searchFields: ['name'],
       populate: [{ path: 'popularRoutes', populate: ROUTE_POPULATE }, AIRLINE_BRIEF, { path: 'cheapestFares.fromCity', select: 'name code' }],
       async transform(doc) {
-const popularRoutes = await toRouteCards(doc.popularRoutes ?? []);
+        const popularRoutes = await toRouteCards(doc.popularRoutes);
         const derived = popularRoutes.filter((card) => card.fare !== null).map((card) => ({ fromCity: card.from, fare: card.fare }));
-     return { popularRoutes, cheapestFares: (doc.cheapestFares?.length ?? 0) > 0 ? doc.toJSON().cheapestFares : derived };
+        return { popularRoutes, cheapestFares: doc.cheapestFares.length > 0 ? doc.toJSON().cheapestFares : derived };
       },
     },
   },

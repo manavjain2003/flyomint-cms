@@ -30,13 +30,12 @@ export async function applyRouteDefaults(data, { isNew }) {
     'Compare airlines, check timings and book in minutes.</p>';
 }
 
-export function toRouteCard(route, fare = route?.manualFare ?? null) {
-  if (!route) return null;
+export function toRouteCard(route, fare = route.manualFare ?? null) {
   return {
-    id: route.id ?? String(route._id ?? ''),
-    name: route.name ?? '',
-    slug: route.slug ?? '',
-    type: route.type ?? 'domestic',
+    id: route.id,
+    name: route.name,
+    slug: route.slug,
+    type: route.type,
     path: PUBLIC_PATHS.routes(route),
     from: { name: route.fromCity?.name, code: route.fromCity?.code },
     to: { name: route.toCity?.name, code: route.toCity?.code },
@@ -44,9 +43,8 @@ export function toRouteCard(route, fare = route?.manualFare ?? null) {
   };
 }
 
-export const toRouteCards = (routes = []) =>
-  Promise.all((routes ?? []).filter(Boolean).map(async (route) => toRouteCard(route, await resolveRouteFare(route))))
-    .then((cards) => cards.filter(Boolean));
+export const toRouteCards = (routes) =>
+  Promise.all(routes.map(async (route) => toRouteCard(route, await resolveRouteFare(route))));
 
 export function toDealCard(deal) {
   return deal.route

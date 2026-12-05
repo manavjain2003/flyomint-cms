@@ -41,7 +41,7 @@ const typeSchemas = {
 export function buildSeo(type, doc) {
   const seo = doc.seo ?? {};
   const title = seo.metaTitle || doc.title || doc.name || doc.heading || 'Home';
-  const url = absolute(PUBLIC_PATHS[type]?.(doc) ?? `/${type}/${doc.slug ?? ''}`);
+  const url = absolute(PUBLIC_PATHS[type](doc));
   const meta = {
     title,
     description: seo.metaDescription || pickDescription(doc),
@@ -49,7 +49,7 @@ export function buildSeo(type, doc) {
     url,
   };
   const breadcrumbs = buildBreadcrumbs(type, doc, doc.name || doc.title || title);
- const faqs = (doc.faqs ?? doc.topics ?? []).filter(Boolean);
+  const faqs = doc.faqs ?? doc.topics ?? [];
   const schema = (typeSchemas[type] ?? (() => ({ '@type': 'WebPage' })))(doc, meta);
 
   const jsonLd = [
