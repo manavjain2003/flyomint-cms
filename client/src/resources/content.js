@@ -36,9 +36,9 @@ export const guides = {
 
 export const faqs = {
   key: 'faqs', kind: 'collection', api: 'faqs', path: '/faqs',
-  title: 'FAQs', itemName: 'FAQ', defaultValues: { isActive: true, category: 'booking', order: 0, showOn: ['help'] }, duplicable: true,
+  title: 'FAQs', itemName: 'FAQ', defaultValues: { isActive: true, category: 'booking', order: 0, showOn: ['home', 'help'] }, duplicable: true,
   filters: [{ name: 'category', label: 'Category', options: FAQ_CATEGORIES }, ACTIVE_FILTER],
-  columns: [{ key: 'question', label: 'Question' }, { key: 'category', label: 'Category', type: 'badge' }, { key: 'order', label: 'Order' }, ACTIVE_COLUMN],
+  columns: [{ key: 'question', label: 'Question' }, { key: 'category', label: 'Category', type: 'badge' }, { key: 'order', label: 'Order' }, { key: 'showOn', label: 'Shown on', render: (item) => (item.showOn ?? []).join(', ') || '—' }, ACTIVE_COLUMN],
   fields: [
     { name: 'category', label: 'Category', type: 'select', options: FAQ_CATEGORIES },
     { name: 'question', label: 'Question', type: 'text', required: true },

@@ -10,6 +10,7 @@ import { Route } from '../models/Route.js';
 import { TrustItem } from '../models/TrustItem.js';
 import { activeOnly, all, liveWindowed, livePublishable } from '../utils/publicFilters.js';
 import { omit } from '../utils/object.js';
+import { flaggedOrLatest } from './featuredService.js';
 import { ROUTE_POPULATE, toRouteCard } from './routeService.js';
 import { getConfig } from './siteConfigService.js';
 
@@ -29,7 +30,7 @@ export async function getTrustGroups() {
 }
 
 async function popularRouteLinks(type, limit) {
-  const routes = await Route.find(all(livePublishable(), { type, isFeatured: true })).limit(limit).populate(ROUTE_POPULATE);
+  const routes = await flaggedOrLatest(Route, all(livePublishable(), { type }), { isFeatured: true }, { limit, populate: ROUTE_POPULATE });
   return routes.map((route) => link(route.name, toRouteCard(route).path));
 }
 
@@ -38,8 +39,8 @@ async function resolveFooter(config) {
   const [domestic, international, airlines, destinations, trust] = await Promise.all([
     popularRouteLinks('domestic', config.popularDomesticCount),
     popularRouteLinks('international', config.popularInternationalCount),
-    Airline.find(all(activeOnly(), { isPopular: true })).limit(config.popularAirlinesCount),
-    Destination.find(all(livePublishable(), { isPopular: true })).limit(config.popularDestinationsCount),
+    flaggedOrLatest(Airline, activeOnly(), { isPopular: true }, { limit: config.popularAirlinesCount }),
+    flaggedOrLatest(Destination, livePublishable(), { isPopular: true }, { limit: config.popularDestinationsCount }),
     getTrustGroups(),
   ]);
 
