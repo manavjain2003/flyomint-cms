@@ -65,7 +65,7 @@ export const SITE_CONFIG = Object.freeze({
       ],
       phone: '', email: '', address: '',
       social: { facebook: '', twitter: '', instagram: '', linkedin: '', youtube: '' },
-      showPaymentLogos: true, showAppButtons: true, showCertificates: true, seoText: '', copyright: '',
+      showPaymentLogos: true, showCertificates: true, seoText: '', copyright: '',
     },
   },
   theme: {
@@ -98,7 +98,7 @@ export const SITE_CONFIG = Object.freeze({
   },
   mobileApp: {
     public: true,
-    defaults: { heading: 'Download our app', text: '', androidUrl: '', iosUrl: '', qrImage: noImage },
+    defaults: { heading: 'Download our app', text: '', androidUrl: '', iosUrl: '', qrImage: noImage, showInFooter: true },
   },
   helpCenter: {
     public: true,

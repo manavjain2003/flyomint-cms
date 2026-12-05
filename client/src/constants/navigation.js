@@ -38,7 +38,7 @@ export const NAV_GROUPS = [
     title: 'Communication', icon: 'mail',
     items: [
       item('/templates', 'Email and SMS templates'), item('/subscribers', 'Newsletter'), item('/enquiries', 'Enquiries'),
-      item('/whatsapp', 'WhatsApp and chat'), item('/mobile-app', 'Mobile app links'),
+      item('/whatsapp', 'WhatsApp and chat'), item('/mobile-app', 'Mobile app download'),
     ],
   },
   { title: 'Tools', icon: 'chart', items: [item('/media', 'Media library'), item('/reports', 'Reports')] },

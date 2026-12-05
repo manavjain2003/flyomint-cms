@@ -25,6 +25,11 @@ export const header = singleton('header', 'Header / top bar', '/header', {
   ],
 });
 
+// Sections that show a list of records, so "Number of items" makes sense.
+const LIST_SECTIONS = ['domesticRoutes', 'internationalRoutes', 'cheapestDeals', 'offers', 'airlines', 'destinations', 'testimonials', 'blogs', 'faqs'];
+// Sections with no heading/text of their own to edit here.
+const NO_HEADING_SECTIONS = ['banners', 'searchBox', 'mobileApp'];
+
 export const home = singleton('home', 'Home page management', '/home-page', {
   seo: true,
   description: 'Show or hide each section, change its order with the arrows, and edit its heading and text.',
@@ -34,9 +39,10 @@ export const home = singleton('home', 'Home page management', '/home-page', {
       fields: [
         { name: 'label', label: 'Section', type: 'text', readOnly: true },
         { name: 'enabled', label: 'Show this section', type: 'checkbox' },
-        { name: 'heading', label: 'Heading', type: 'text' },
-        { name: 'text', label: 'Text', type: 'text' },
-        { name: 'limit', label: 'Number of items', type: 'number' },
+        { type: 'heading', label: 'Heading, text and links for this section are edited on the "Mobile app download" page.', showWhen: (row) => row.key === 'mobileApp' },
+        { name: 'heading', label: 'Heading', type: 'text', showWhen: (row) => !NO_HEADING_SECTIONS.includes(row.key) },
+        { name: 'text', label: 'Text', type: 'text', showWhen: (row) => !NO_HEADING_SECTIONS.includes(row.key) },
+        { name: 'limit', label: 'Number of items', type: 'number', showWhen: (row) => LIST_SECTIONS.includes(row.key) },
       ],
     },
     {
@@ -112,7 +118,6 @@ export const footer = singleton('footer', 'Footer management', '/footer', {
     { type: 'heading', label: 'Logos and buttons' },
     { name: 'showPaymentLogos', label: 'Show payment partner logos', type: 'checkbox' },
     { name: 'showCertificates', label: 'Show IATA / certificate logos', type: 'checkbox' },
-    { name: 'showAppButtons', label: 'Show mobile app download buttons', type: 'checkbox' },
     { type: 'heading', label: 'Text' },
     { name: 'seoText', label: 'SEO text block (bottom of the footer)', type: 'rich' },
     { name: 'copyright', label: 'Copyright text', type: 'text' },
@@ -188,13 +193,15 @@ export const whatsapp = singleton('whatsapp', 'WhatsApp and chat settings', '/wh
   ],
 });
 
-export const mobileApp = singleton('mobileApp', 'Mobile app links', '/mobile-app', {
+export const mobileApp = singleton('mobileApp', 'Mobile app download', '/mobile-app', {
+  description: 'Everything about the app download section: the home page block and the footer buttons.',
   fields: [
     { name: 'heading', label: 'Section heading', type: 'text' },
     { name: 'text', label: 'Section text', type: 'textarea' },
     { name: 'androidUrl', label: 'Google Play link', type: 'url' },
     { name: 'iosUrl', label: 'App Store link', type: 'url' },
     { name: 'qrImage', label: 'QR code image', type: 'image', folder: 'general' },
+    { name: 'showInFooter', label: 'Show the Google Play / App Store buttons in the website footer', type: 'checkbox' },
   ],
 });
 
