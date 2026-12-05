@@ -86,12 +86,60 @@ export const RESOURCES = [
     name: 'destinations', Model: Destination, titleField: 'name', duplicable: true,
     searchFields: ['name'], filterFields: ['kind', 'isActive', 'status', 'isPopular'],
     public: {
-      mode: 'publishable', sort: 'name', queryFilters: ['kind', 'isPopular'], searchFields: ['name'],
-      populate: [{ path: 'popularRoutes', populate: ROUTE_POPULATE }, AIRLINE_BRIEF, { path: 'cheapestFares.fromCity', select: 'name code' }],
+      mode: 'publishable',
+      sort: 'name',
+      queryFilters: ['kind', 'isPopular'],
+      searchFields: ['name'],
+      // No Mongoose populate — load relations safely in transform instead
       async transform(doc) {
-const popularRoutes = await toRouteCards(doc.popularRoutes ?? []);
-        const derived = popularRoutes.filter((card) => card.fare !== null).map((card) => ({ fromCity: card.from, fare: card.fare }));
-     return { popularRoutes, cheapestFares: (doc.cheapestFares?.length ?? 0) > 0 ? doc.toJSON().cheapestFares : derived };
+        const raw = doc.toJSON();
+
+        // Popular routes: load only valid IDs, ignore broken ones
+        const routeIds = (raw.popularRoutes ?? []).filter(Boolean);
+        let popularRoutes = [];
+        if (routeIds.length > 0) {
+          const routes = await Route.find({ _id: { $in: routeIds } }).populate(ROUTE_POPULATE);
+          popularRoutes = await toRouteCards(routes);
+        }
+
+        // Cheapest fares: resolve city names; keep only rows that work
+        let cheapestFares = [];
+        const fareRows = raw.cheapestFares ?? [];
+        if (fareRows.length > 0) {
+          const cityIds = fareRows.map((f) => f.fromCity).filter(Boolean);
+          const cities = cityIds.length
+            ? await City.find({ _id: { $in: cityIds } }).select('name code')
+            : [];
+          const cityMap = new Map(cities.map((c) => [String(c._id), c]));
+          cheapestFares = fareRows
+            .map((f) => {
+              const city = cityMap.get(String(f.fromCity));
+              if (!city || f.fare == null) return null;
+              return {
+                fromCity: { id: String(city._id), name: city.name, code: city.code },
+                fare: f.fare,
+              };
+            })
+            .filter(Boolean);
+        }
+
+        // If no manual fares, derive from popular routes
+        if (cheapestFares.length === 0 && popularRoutes.length > 0) {
+          cheapestFares = popularRoutes
+            .filter((card) => card.fare != null)
+            .map((card) => ({ fromCity: card.from, fare: card.fare }));
+        }
+
+        // Airlines (optional, same safe pattern)
+        const airlineIds = (raw.airlines ?? []).filter(Boolean);
+        let airlines = [];
+        if (airlineIds.length > 0) {
+          airlines = await Airline.find({ _id: { $in: airlineIds } })
+            .select('name slug code logo')
+            .then((docs) => docs.map((a) => a.toJSON()));
+        }
+
+        return { popularRoutes, cheapestFares, airlines };
       },
     },
   },

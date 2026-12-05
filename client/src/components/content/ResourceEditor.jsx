@@ -67,7 +67,7 @@ export default function ResourceEditor({ resource }) {
 
       {resource.description && <p className="mb-5 max-w-3xl text-sm text-slate-600">{resource.description}</p>}
 
-      <div className={hasAside ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]' : 'max-w-4xl'}>
+      <div className={hasAside ? 'grid items-start gap-6 xl:grid-cols-[minmax(0,1fr)_22rem]' : 'max-w-6xl'}>
         <div className="min-w-0 space-y-6">
           {sections.map((section, index) => (
             <section key={section.title ?? index} className="panel">
