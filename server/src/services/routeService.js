@@ -8,7 +8,7 @@ import { resolveRouteFare } from './fareService.js';
 
 export const ROUTE_POPULATE = [
   { path: 'fromCity', select: 'name code country' },
-  { path: 'toCity', select: 'name code country' },
+  { path: 'toCity', select: 'name code country image' },
 ];
 
 /**
@@ -30,6 +30,9 @@ export async function applyRouteDefaults(data, { isNew }) {
     'Compare airlines, check timings and book in minutes.</p>';
 }
 
+/** Card picture: the route's banner image, otherwise the destination city's image. */
+const routeImage = (route) => [route.bannerImage, route.toCity?.image].find((image) => image?.url) ?? null;
+
 export function toRouteCard(route, fare = route?.manualFare ?? null) {
   if (!route) return null;
   return {
@@ -38,6 +41,7 @@ export function toRouteCard(route, fare = route?.manualFare ?? null) {
     slug: route.slug ?? '',
     type: route.type ?? 'domestic',
     path: PUBLIC_PATHS.routes(route),
+    image: routeImage(route),
     from: { name: route.fromCity?.name, code: route.fromCity?.code },
     to: { name: route.toCity?.name, code: route.toCity?.code },
     fare,
