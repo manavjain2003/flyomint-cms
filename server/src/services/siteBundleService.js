@@ -1,14 +1,15 @@
 import { SITE_CONFIG } from '../constants/siteConfig.js';
-import { PUBLIC_PATHS } from '../constants/paths.js';
+import { PAGES, PUBLIC_PATHS } from '../constants/paths.js';
 import { Airline } from '../models/Airline.js';
 import { Announcement } from '../models/Announcement.js';
 import { City } from '../models/City.js';
 import { Destination } from '../models/Destination.js';
 import { Menu } from '../models/Menu.js';
+import { Page } from '../models/Page.js';
 import { Popup } from '../models/Popup.js';
 import { Route } from '../models/Route.js';
 import { TrustItem } from '../models/TrustItem.js';
-import { activeOnly, all, liveWindowed, livePublishable } from '../utils/publicFilters.js';
+import { activeOnly, all, liveWindowed, livePublishable, publishedNow } from '../utils/publicFilters.js';
 import { omit } from '../utils/object.js';
 import { flaggedOrLatest } from './featuredService.js';
 import { ROUTE_POPULATE, toRouteCard } from './routeService.js';
@@ -34,18 +35,35 @@ async function popularRouteLinks(type, limit) {
   return routes.map((route) => link(route.name, toRouteCard(route).path));
 }
 
+/**
+ * Footer links that point to a fixed page (privacy policy, student fare...) are only kept while that page is
+ * published, so the footer never links to a page that would show "not found".
+ */
+async function liveFooterLinks(links) {
+  const livePages = await Page.find(publishedNow()).select('key urlPath');
+  const livePaths = new Set(livePages.map((page) => page.urlPath || PAGES[page.key]?.path));
+  const pagePaths = new Set(Object.values(PAGES).map((page) => page.path));
+  const custom = new Set(livePages.map((page) => page.urlPath).filter(Boolean));
+  return (links ?? []).filter((item) => item?.label && item?.url
+    && (!(pagePaths.has(item.url) || custom.has(item.url)) || livePaths.has(item.url)));
+}
+
 /** Footer config plus the automatic "popular" link lists. */
 async function resolveFooter(config) {
-  const [domestic, international, airlines, destinations, trust] = await Promise.all([
+  const [domestic, international, airlines, destinations, trust, quickLinks, specialFareLinks] = await Promise.all([
     popularRouteLinks('domestic', config.popularDomesticCount),
     popularRouteLinks('international', config.popularInternationalCount),
     flaggedOrLatest(Airline, activeOnly(), { isPopular: true }, { limit: config.popularAirlinesCount }),
     flaggedOrLatest(Destination, livePublishable(), { isPopular: true }, { limit: config.popularDestinationsCount }),
     getTrustGroups(),
+    liveFooterLinks(config.quickLinks),
+    liveFooterLinks(config.specialFareLinks),
   ]);
 
   return {
     ...config,
+    quickLinks,
+    specialFareLinks,
     popularDomesticRoutes: domestic,
     popularInternationalRoutes: international,
     popularAirlines: airlines.map((a) => link(a.name, PUBLIC_PATHS.airlines(a))),

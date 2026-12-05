@@ -97,17 +97,22 @@ export const searchBox = singleton('searchBox', 'Flight search box settings', '/
   ],
 });
 
-export const footer = singleton('footer', 'Footer management', '/footer', {
-  description: 'Popular routes, airlines and destinations are filled in automatically from the items marked as featured / popular.',
+export const footer = singleton('footer', 'Footer', '/footer', {
+  description: 'Everything in the website footer. Popular routes, airlines and destinations are filled in automatically. Links to pages that are not published yet are hidden until the page is published.',
   fields: [
     { type: 'heading', label: 'Automatic link lists (how many links to show)' },
     { name: 'popularDomesticCount', label: 'Popular domestic routes', type: 'number' },
     { name: 'popularInternationalCount', label: 'Popular international routes', type: 'number' },
     { name: 'popularAirlinesCount', label: 'Popular airlines', type: 'number' },
     { name: 'popularDestinationsCount', label: 'Popular destinations', type: 'number' },
+    { type: 'heading', label: 'Footer links' },
     {
-      name: 'quickLinks', label: 'Quick links', type: 'repeater', itemName: 'link', itemLabel: 'label',
-      fields: [{ name: 'label', label: 'Label', type: 'text' }, { name: 'url', label: 'Link', type: 'text' }],
+      name: 'quickLinks', label: 'Company links (About us, policies, contact...)', type: 'repeater', itemName: 'link', itemLabel: 'label',
+      fields: [{ name: 'label', label: 'Label', type: 'text' }, { name: 'url', label: 'Link, for example /privacy-policy', type: 'text' }],
+    },
+    {
+      name: 'specialFareLinks', label: 'Special fare links', type: 'repeater', itemName: 'link', itemLabel: 'label',
+      fields: [{ name: 'label', label: 'Label', type: 'text' }, { name: 'url', label: 'Link, for example /student-fare', type: 'text' }],
     },
     { type: 'heading', label: 'Contact details' },
     { name: 'phone', label: 'Contact number', type: 'text' },

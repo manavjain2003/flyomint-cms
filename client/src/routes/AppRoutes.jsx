@@ -8,6 +8,7 @@ import ChangePasswordPage from '../features/auth/ChangePasswordPage.jsx';
 import ForgotPasswordPage from '../features/auth/ForgotPasswordPage.jsx';
 import LoginPage from '../features/auth/LoginPage.jsx';
 import ResetPasswordPage from '../features/auth/ResetPasswordPage.jsx';
+import NavigationPage from '../features/navigation/NavigationPage.jsx';
 import DashboardPage from '../features/dashboard/DashboardPage.jsx';
 import MediaLibraryPage from '../features/media/MediaLibraryPage.jsx';
 import ReportsPage from '../features/reports/ReportsPage.jsx';
@@ -50,7 +51,10 @@ export default function AppRoutes() {
           <Route path="/reports" element={<ReportsPage />} />
           <Route path="/seo/duplicates" element={<DuplicatesPage />} />
           <Route path="/change-password" element={<ChangePasswordPage />} />
-          {RESOURCES.flatMap(resourceRoutes)}
+          {/* Menus and the footer share one screen */}
+          <Route path="/menus" element={<NavigationPage />} />
+          <Route path="/footer" element={<Navigate to="/menus?tab=footer" replace />} />
+          {RESOURCES.filter((resource) => !['menus', 'footer'].includes(resource.key)).flatMap(resourceRoutes)}
         </Route>
       </Route>
 

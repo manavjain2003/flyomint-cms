@@ -29,8 +29,8 @@ function Skeleton() {
 }
 
 /** One editor screen, built entirely from a resource definition (see `src/resources`). */
-export default function ResourceEditor({ resource }) {
-  const editor = useResourceEditor(resource);
+export default function ResourceEditor({ resource, id, embedded = false }) {
+  const editor = useResourceEditor(resource, id);
   const { values, loading, saving, feedback, isNew, changeField, save, openPreview } = editor;
   const notify = useToast();
   const { Extras } = resource;
@@ -44,13 +44,13 @@ export default function ResourceEditor({ resource }) {
   const fields = resource.fields.map((field) => (field.requiredOnCreate ? { ...field, required: isNew } : field));
   const sections = groupFields(fields);
   const hasAside = resource.publish || resource.seo;
-  const heading = isNew ? `New ${resource.itemName}` : resource.itemName ? `Edit ${resource.itemName}` : resource.title;
+  const heading = embedded ? resource.title : isNew ? `New ${resource.itemName}` : resource.itemName ? `Edit ${resource.itemName}` : resource.title;
 
   return (
     <form onSubmit={(event) => { event.preventDefault(); save(); }}>
       <div className="sticky top-16 z-20 -mx-4 -mt-4 mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 bg-surface/90 px-4 py-3 backdrop-blur sm:-mx-8 sm:-mt-8 sm:px-8">
         <div className="min-w-0">
-          {resource.kind === 'collection' && (
+          {resource.kind === 'collection' && !embedded && (
             <Link to={resource.path} className="text-xs font-semibold text-slate-500 hover:text-brand">Back to {resource.title.toLowerCase()}</Link>
           )}
           <h1 className="truncate text-xl font-extrabold">{heading}</h1>

@@ -72,8 +72,8 @@ const MENU_ITEM_FIELDS = [
 
 export const menus = {
   key: 'menus', kind: 'collection', api: 'menus', path: '/menus',
-  title: 'Menu management', itemName: 'menu', noCreate: true, noDelete: true,
-  description: 'Edit the main menu and the footer menu. Sub menus are supported (for example Top Domestic Routes).',
+  title: 'Main menu', itemName: 'menu', noCreate: true, noDelete: true,
+  description: 'The menu in the website header. Sub menus are supported (for example Top Domestic Routes). Footer links are on the Footer tab.',
   columns: [{ key: 'name', label: 'Menu', type: 'badge' }],
   fields: [
     { name: 'name', label: 'Menu', type: 'text', readOnly: true },
