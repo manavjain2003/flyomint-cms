@@ -58,10 +58,16 @@ export const SITE_CONFIG = Object.freeze({
     public: true,
     defaults: {
       popularDomesticCount: 8, popularInternationalCount: 8, popularAirlinesCount: 8, popularDestinationsCount: 8,
+      // "Company" column of the website footer. Pages that are not published yet are hidden automatically.
       quickLinks: [
         { label: 'About us', url: '/about-us' }, { label: 'Privacy policy', url: '/privacy-policy' },
         { label: 'Terms and conditions', url: '/terms-and-conditions' }, { label: 'Disclaimer', url: '/disclaimer' },
-        { label: 'Contact us', url: '/contact-us' },
+        { label: 'Payment and refund policy', url: '/payment-and-refund-policy' }, { label: 'Contact us', url: '/contact-us' },
+      ],
+      // "Special fares" column of the website footer.
+      specialFareLinks: [
+        { label: 'Student fares', url: '/student-fare' }, { label: 'Senior citizen fares', url: '/senior-citizen-fare' },
+        { label: 'Armed forces fares', url: '/armed-forces-fare' }, { label: 'Doctors and nurses fares', url: '/doctors-and-nurses-fare' },
       ],
       phone: '', email: '', address: '',
       social: { facebook: '', twitter: '', instagram: '', linkedin: '', youtube: '' },
